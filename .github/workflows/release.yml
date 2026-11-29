@@ -1,3 +1,19 @@
+# ============================================================================
+# DESKTOP BUILD IS DISABLED ON PURPOSE IN THIS FORK — DO NOT RE-ENABLE
+#
+# Disabled 2026-11-29 by the repo owner. See CLAUDE.md at the repo root.
+#
+# Reason: this fork must not package or publish a desktop app. The packaged
+# app's electron-updater feed points at https://dl.openreel.video (upstream's
+# server, see apps/desktop/electron-builder.yml), so a build made here would
+# auto-download and install upstream's binaries on quit.
+#
+# How it is disabled: the real triggers below are commented out and every job
+# carries `if: false`. Do not restore the triggers, do not remove the `if:
+# false` guards, and do not "fix" this workflow -- not as a drive-by cleanup,
+# not to make CI pass. Only the repo owner re-enables this, deliberately.
+# ============================================================================
+
 name: Release Desktop
 
 # Builds the OpenReel desktop app for macOS (arm64 + x64), Windows (x64) and
@@ -14,15 +30,21 @@ name: Release Desktop
 #   Windows: WIN_CSC_LINK (base64 Authenticode .pfx), WIN_CSC_KEY_PASSWORD
 # See apps/desktop/DISTRIBUTION.md.
 
+# DISABLED -- original triggers kept here, commented out (see header):
+# on:
+#   push:
+#     tags: ["v*"]
+#   workflow_dispatch:
+#     inputs:
+#       publish:
+#         description: "Upload the built artifacts to R2 (otherwise build-only)"
+#         type: boolean
+#         default: false
+#
+# Kept only so the file stays a valid workflow file; every job is `if: false`,
+# so even a manual dispatch does nothing.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
-    inputs:
-      publish:
-        description: "Upload the built artifacts to R2 (otherwise build-only)"
-        type: boolean
-        default: false
 
 concurrency:
   group: release-${{ github.ref }}
@@ -37,6 +59,7 @@ env:
 jobs:
   quality:
     name: Typecheck & Test
+    if: false # DESKTOP BUILD DISABLED -- do not remove (see header)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -54,6 +77,7 @@ jobs:
 
   build:
     name: Build (${{ matrix.os }})
+    if: false # DESKTOP BUILD DISABLED -- do not remove (see header)
     needs: quality
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -239,7 +263,8 @@ jobs:
   manifest:
     name: Publish landing manifest.json
     needs: build
-    if: github.ref_type == 'tag' || inputs.publish
+    # DISABLED -- original: if: github.ref_type == 'tag' || inputs.publish
+    if: false # DESKTOP BUILD DISABLED -- do not remove (see header)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

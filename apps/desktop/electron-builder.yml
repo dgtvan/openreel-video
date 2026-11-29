@@ -13,10 +13,16 @@ directories:
 # Update feed for electron-updater. Builds embed app-update.yml pointing at the
 # R2-backed download subdomain and generate latest*.yml + blockmaps; the release
 # CI uploads everything to R2 (the generic provider does not upload itself).
-publish:
-  provider: generic
-  url: https://dl.openreel.video
-  channel: latest
+# DISABLED 2026-11-29 -- DO NOT RE-ENABLE. See CLAUDE.md at the repo root.
+# This is the electron-updater feed a packaged build checks on launch and
+# installs from on quit. It points at upstream's server, so a build made in
+# this fork would auto-install upstream's binaries. Desktop packaging is off
+# in this fork (apps/desktop `pack`/`dist` and the release workflow are
+# disabled too); this block stays commented out until the owner says otherwise.
+# publish:
+#   provider: generic
+#   url: https://dl.openreel.video
+#   channel: latest
 files:
   - dist/**/*
   - "!**/*.map"

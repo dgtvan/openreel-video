@@ -1,36 +1,56 @@
+# ============================================================================
+# DESKTOP BUILD IS DISABLED ON PURPOSE IN THIS FORK -- DO NOT RE-ENABLE
+#
+# Disabled 2026-11-29 by the repo owner. See CLAUDE.md at the repo root.
+#
+# This workflow compiles the Electron desktop app (and downloads ffmpeg
+# binaries) on three runners, on a schedule. The fork does not build the
+# desktop app, so it is off: the real triggers below are commented out and
+# every job carries `if: false`.
+#
+# Do not restore the triggers, do not remove the `if: false` guards, and do
+# not "fix" this workflow -- not as a drive-by cleanup, not to make CI pass.
+# Only the repo owner re-enables this, deliberately.
+# ============================================================================
+
 name: Desktop Readiness
 
 # The desktop app is Electron (apps/desktop: tsup main process + the web
 # renderer). The old Rust/Cargo jobs targeted a crate that was removed in
 # 8223bdd3, so they failed on every run.
 
+# DISABLED -- original triggers kept here, commented out (see header):
+# on:
+#   pull_request:
+#     paths:
+#       - 'apps/desktop/**'
+#       # The renderer half of the desktop features lives here: native export/smart render, the
+#       # export engine and its planner, desktop ingest/proxies and the Electron bridge types.
+#       - 'packages/core/src/export/**'
+#       - 'apps/web/src/services/native-*.ts'
+#       - 'apps/web/src/services/proxy-ingest*.ts'
+#       - 'apps/web/src/types/global.d.ts'
+#       - '.github/workflows/desktop-readiness.yml'
+#   push:
+#     branches: [feat/ios-app, main]
+#     paths:
+#       - 'apps/desktop/**'
+#       # The renderer half of the desktop features lives here: native export/smart render, the
+#       # export engine and its planner, desktop ingest/proxies and the Electron bridge types.
+#       - 'packages/core/src/export/**'
+#       - 'apps/web/src/services/native-*.ts'
+#       - 'apps/web/src/services/proxy-ingest*.ts'
+#       - 'apps/web/src/types/global.d.ts'
+#       - '.github/workflows/desktop-readiness.yml'
+#   workflow_dispatch:
+#   schedule:
+#     # Weekly, on macos-15 and macos-latest: catches runner image / ffmpeg / Electron drift without a code change.
+#     - cron: '41 4 * * 2'
+#
+# Kept only so the file stays a valid workflow file; every job is `if: false`,
+# so even a manual dispatch does nothing.
 on:
-  pull_request:
-    paths:
-      - 'apps/desktop/**'
-      # The renderer half of the desktop features lives here: native export/smart render, the
-      # export engine and its planner, desktop ingest/proxies and the Electron bridge types.
-      - 'packages/core/src/export/**'
-      - 'apps/web/src/services/native-*.ts'
-      - 'apps/web/src/services/proxy-ingest*.ts'
-      - 'apps/web/src/types/global.d.ts'
-      - '.github/workflows/desktop-readiness.yml'
-  push:
-    branches: [feat/ios-app, main]
-    paths:
-      - 'apps/desktop/**'
-      # The renderer half of the desktop features lives here: native export/smart render, the
-      # export engine and its planner, desktop ingest/proxies and the Electron bridge types.
-      - 'packages/core/src/export/**'
-      - 'apps/web/src/services/native-*.ts'
-      - 'apps/web/src/services/proxy-ingest*.ts'
-      - 'apps/web/src/types/global.d.ts'
-      - '.github/workflows/desktop-readiness.yml'
   workflow_dispatch:
-  schedule:
-    # Weekly, on macos-15 and macos-latest: catches runner image / ffmpeg / Electron drift without a code change.
-    - cron: '41 4 * * 2'
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -41,6 +61,7 @@ permissions:
 jobs:
   verify:
     name: Verify (${{ matrix.label }})
+    if: false # DESKTOP BUILD DISABLED -- do not remove (see header)
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -81,6 +102,7 @@ jobs:
   #   perf harness smoke      the built app cold-starts to an interactive editor (no budgets here)
   suites:
     name: Electron suites (${{ matrix.os }})
+    if: false # DESKTOP BUILD DISABLED -- do not remove (see header)
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     strategy:

@@ -78,7 +78,9 @@ apps/desktop/release/
 # Local files
 FEATURES_TWITTER.md
 .claude-tasks.md
-CLAUDE.md
+# CLAUDE.md is tracked in this fork on purpose: it carries the repo rules
+# (the desktop build stays disabled). Do not re-add it to this ignore list.
+!CLAUDE.md
 *-PLAN.md
 *-PLAN-*.md
 .playwright-mcp/
